@@ -1,0 +1,48 @@
+<main class="todo-card">
+  <header class="todo-header">
+    <h1 class="todo-title">My To-Do List</h1>
+    <p class="todo-subtitle">Keep track of your daily tasks</p>
+  </header>
+
+  <!-- Input Form: Enter key or Add button submits the task -->
+  <form (ngSubmit)="addTask()" class="todo-form">
+    <input
+      type="text"
+      placeholder="What needs to be done?"
+      [(ngModel)]="newTaskTitle"
+      name="newTaskTitle"
+      class="todo-input"
+      autocomplete="off"
+    />
+    <button type="submit" class="add-button">Add</button>
+  </form>
+
+  <!-- Task List -->
+  <ul class="task-list">
+    @for (task of tasks; track task.id) {
+      <li class="task-item" [class.completed]="task.completed">
+        <label class="task-content">
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleTask(task)"
+            class="task-checkbox"
+          />
+          <span class="task-title">{{ task.title }}</span>
+        </label>
+        <button
+          type="button"
+          (click)="deleteTask(task.id)"
+          class="delete-button"
+          aria-label="Delete task"
+        >
+          Delete
+        </button>
+      </li>
+    } @empty {
+      <li class="empty-state">
+        <p>No tasks yet. Type something above and click Add!</p>
+      </li>
+    }
+  </ul>
+</main>
